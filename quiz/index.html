@@ -96,6 +96,8 @@ const NICHO = {
   ansiedad: {
     titulo: "Ansiedad y sueño",
     articulo: "../articulos/ansiedad-sueno.html",
+    guia: "https://GUMROAD_ANSIEDAD",
+    guiaTxt: "Guía PDF: ansiedad infantil y sueño",
     qs: [
       "¿Cuánto tarda tu hijo en dormirse (más de 30-45 minutos dando vueltas)?",
       "¿Se despierta en la noche llorando o preocupado?",
@@ -107,6 +109,8 @@ const NICHO = {
   tdah: {
     titulo: "TDAH, conducta y culpa",
     articulo: "../articulos/tdah-culpa-paterna.html",
+    guia: "https://GUMROAD_TDAH",
+    guiaTxt: "Guía PDF: TDAH (señales, conducta y apoyo)",
     qs: [
       "¿Pierde objetos, no termina tareas o necesita que le repitan lo mismo varias veces?",
       "¿Interrumpe, actúa sin pensar o tiene dificultad para esperar su turno?",
@@ -118,6 +122,8 @@ const NICHO = {
   pantallas: {
     titulo: "Pantallas sin guerra",
     articulo: "../articulos/pantallas-sin-guerra.html",
+    guia: "https://GUMROAD_KIT",
+    guiaTxt: "Kit de guías para padres (neurodiversidad y regulación)",
     qs: [
       "¿La hora de pantallas termina en conflicto o batalla (\"cinco minutos más\")?",
       "¿Logras sostener las reglas que pones sobre celulares o tabletas?",
@@ -170,8 +176,10 @@ btnR.addEventListener('click', () => {
   done.innerHTML =
     '<div class="result"><span class="level ' + nivel[0] + '">' + nivel[1] + "</span>" +
     "<h2>" + NICHO[nicho].titulo + "</h2><p>" + texto + "</p>" +
-    '<div class="cta-row"><a class="btn btn-primary" href="' + wa + '">Quiero mi guía personalizada por WhatsApp</a>' +
-    '<a class="btn btn-ghost" href="' + NICHO[nicho].articulo + '">Leer la guía gratuita</a></div></div>';
+    '<div class="cta-row"><a class="btn btn-primary" href="' + NICHO[nicho].guia + '">' + NICHO[nicho].guiaTxt + '</a>' +
+    '<a class="btn btn-ghost" href="' + NICHO[nicho].articulo + '">Leer la guía gratuita</a>' +
+    '<a class="btn btn-ghost" href="' + wa + '">Pedir orientación por WhatsApp</a></div>' +
+    '<p class="note" style="margin-top:14px">Recibe más guías gratuitas: <a href="https://SUBSTACK_URL">suscríbete al boletín (Substack)</a>. Este resultado es orientativo, no es diagnóstico.</p></div>';
 });
 </script>
 </body>

@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5b7c6a">
+  <meta name="description" content="Apoyo en casa para comunicar, calmar y organizar el día. No sustituye terapia.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Calma y Palabras</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand" role="button" tabindex="0" onclick="go('home')" onkeydown="if(event.key==='Enter')go('home')">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="14" fill="#e9f1ec" stroke="#5b7c6a" stroke-width="2"/><path d="M10 17c2 2 4 3 6 3s4-1 6-3" stroke="#5b7c6a" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="13" r="1.5" fill="#5b7c6a"/><circle cx="20" cy="13" r="1.5" fill="#5b7c6a"/><path d="M16 7v3M13 8l1 2M19 8l-1 2" stroke="#b7a46a" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">Calma y Palabras</div>
+          <div class="brand-sub">Apoyo en casa, a tu ritmo</div>
+        </div>
+      </div>
+      <button class="icon-btn" id="btnSettings" aria-label="Ajustes" onclick="go('settings')">⚙</button>
+    </header>
+
+    <main id="main" class="main" tabindex="-1">
+      <!-- HOME -->
+      <section class="screen active" id="screen-home">
+        <div class="greeting card soft">
+          <p class="eyebrow">Plan de hoy</p>
+          <h1 id="greetingText">Hola. Vamos paso a paso.</h1>
+          <p class="muted" id="greetingSub">Elige una cosa pequeña. 5 minutos cuentan.</p>
+        </div>
+
+        <div class="disclaimer-mini" role="note">
+          <span class="dot"></span>
+          <span>Apoyo en casa. No sustituye terapia ni da diagnósticos. <button class="link-btn" onclick="go('help')">Saber más</button></span>
+        </div>
+
+        <div class="grid2">
+          <button class="action-card" onclick="go('estado')">
+            <div class="action-icon" style="background:#f8efe6;color:#c47a4a">◐</div>
+            <div class="action-title">¿Cómo estoy?</div>
+            <div class="action-desc">Semáforo con monstruitos</div>
+          </button>
+          <button class="action-card" onclick="go('calm')">
+            <div class="action-icon" style="background:#edf3f6;color:#5f7a8a">◌</div>
+            <div class="action-title">Jardín de calma</div>
+            <div class="action-desc">Respira y mira el jardín</div>
+          </button>
+          <button class="action-card" onclick="go('routine')">
+            <div class="action-icon" style="background:#eef5f0;color:#4f7a63">◷</div>
+            <div class="action-title">Rutina visual</div>
+            <div class="action-desc">Primero / Después + temporizador</div>
+          </button>
+          <button class="action-card" onclick="go('caa')">
+            <div class="action-icon" style="background:#f0ecf6;color:#6f5f8f">▣</div>
+            <div class="action-title">Tablero para comunicar</div>
+            <div class="action-desc">Quiero, ayuda, me siento…</div>
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Actividades</h2>
+            <button class="link-btn" onclick="go('activities')">Ver todas</button>
+          </div>
+          <div id="homeActivities" class="activity-list"></div>
+        </div>
+      </section>
+
+      <!-- ACTIVITIES -->
+      <section class="screen" id="screen-activities">
+        <div class="screen-head">
+          <button class="back-btn" onclick="go('home')">← Inicio</button>
+          <h1>Actividades</h1>
+          <p class="muted">Elige una. Pequeña y clara. 3–7 minutos.</p>
+        </div>
+        <div class="filters" id="filters">
+          <button class="chip active" data-filter="todas" onclick="setFilter('todas',this)">Todas</button>
+          <button class="chip" data-filter="lenguaje" onclick="setFilter('lenguaje',this)">Lenguaje</button>
+          <button class="chip" data-filter="atencion" onclick="setFilter('atencion',this)">Atención y rutinas</button>
+          <button class="chip" data-filter="regulacion" onclick="setFilter('regulacion',this)">Emociones y calma</button>
+        </div>
+        <div id="activitiesList" class="activity-list"></div>
+      </section>
+
+      <!-- ACTIVITY DETAIL -->
+      <section class="screen" id="screen-activity">
+        <div class="screen-head">
+          <button class="back-btn" onclick="go('activities')">← Actividades</button>
+          <p class="eyebrow" id="actGoal"></p>
+          <h1 id="actTitle"></h1>
+          <p class="muted" id="actMeta"></p>
+        </div>
+        <div class="card">
+          <h2>Objetivo</h2>
+          <p id="actObjective"></p>
+          <p class="muted small" id="actMaterials"></p>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h2>Pasos</h2>
+            <button class="link-btn" onclick="speakSteps()">🔊 Escuchar</button>
+          </div>
+          <ol class="steps" id="actSteps"></ol>
+        </div>
+        <div class="card tip-card">
+          <h2>Tip para quien acompaña</h2>
+          <p id="actTip"></p>
+        </div>
+        <div class="actions-row">
+          <button class="btn btn-primary" id="btnDone" onclick="markDone()">Lo hicimos</button>
+          <button class="btn btn-ghost" onclick="go('activities')">Elegir otra</button>
+        </div>
+        <p class="muted small center" id="doneMsg" aria-live="polite"></p>
+      </section>
+
+      <!-- CAA -->
+      <section class="screen" id="screen-caa">
+        <div class="screen-head">
+          <button class="back-btn" onclick="go('home')">← Inicio</button>
+          <h1>Tablero para comunicar</h1>
+          <p class="muted">Toca un botón. La palabra se muestra y se escucha.</p>
+        </div>
+        <div class="say-bar card" aria-live="polite">
+          <span class="say-label">Mensaje:</span>
+          <span id="sayText" class="say-text">Toca una imagen</span>
+          <button class="link-btn" onclick="speakSay()">🔊</button>
+        </div>
+        <div class="caa-grid" id="caaGrid"></div>
+        <div class="card" id="feelingsCard" style="display:none">
+          <h2>Me siento...</h2>
+          <div class="caa-grid feelings" id="feelingsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ROUTINE -->
+      <section class="screen" id="screen-routine">
+        <div class="screen-head">
+          <button class="back-btn" onclick="go('home')">← Inicio</button>
+          <h1>Rutina visual</h1>
+          <p class="muted">Primero esto, después aquello. Claro y corto.</p>
+        </div>
+        <div class="card">
+          <h2>Elige una rutina</h2>
+          <div class="routine-choices" id="routineChoices"></div>
+        </div>
+        <div class="card">
+          <h2 id="routineTitle">Primero / Después</h2>
+          <div class="first-then">
+            <div class="ft-box">
+              <div class="ft-label">Primero</div>
+              <div class="ft-icon" id="ftFirstIcon">📚</div>
+              <div class="ft-text" id="ftFirst">Tarea corta</div>
+            </div>
+            <div class="ft-arrow" aria-hidden="true">→</div>
+            <div class="ft-box then">
+              <div class="ft-label">Después</div>
+              <div class="ft-icon" id="ftThenIcon">🧩</div>
+              <div class="ft-text" id="ftThen">Jugar</div>
+            </div>
+          </div>
+          <div class="timer-wrap">
+            <div class="timer-label">Temporizador visual</div>
+            <div class="timer-display" id="timerDisplay">05:00</div>
+            <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
+            <div class="timer-controls">
+              <button class="chip" onclick="setTimer(3)">3 min</button>
+              <button class="chip active" id="timer5" onclick="setTimer(5)">5 min</button>
+              <button class="chip" onclick="setTimer(10)">10 min</button>
+              <button class="btn btn-primary btn-sm" id="timerToggle" onclick="toggleTimer()">Iniciar</button>
+              <button class="btn btn-ghost btn-sm" onclick="resetTimer()">Reiniciar</button>
+            </div>
+          </div>
+          <p class="muted small center" id="timerMsg" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- CALM -->
+      <section class="screen" id="screen-calm">
+        <div class="screen-head">
+          <button class="back-btn" onclick="go('home')">← Inicio</button>
+          <h1>Jardín que respira conmigo</h1>
+          <p class="muted">No hay prisa. Sigue la guía si te ayuda. Si no, solo mira el jardín.</p>
+        </div>
+
+        <div class="card garden-card">
+          <div class="garden-top">
+            <div>
+              <p class="eyebrow">Pausa de calma</p>
+              <h2 id="gardenTitle">Un momento suave</h2>
+            </div>
+            <div class="garden-timer-pill" id="gardenTimerPill">3:00</div>
+          </div>
+          <div class="garden-wrap">
+            <canvas id="gardenCanvas" width="800" height="420" aria-label="Jardín calmado que responde a la respiración" role="img"></canvas>
+            <div class="garden-overlay">
+              <div class="breath-guide" id="breathGuide" aria-live="polite">
+                <div class="breath-circle" id="breathCircle"><span id="breathText">Listo</span></div>
+                <div class="breath-sub" id="breathSub">Toca “Empezar”</div>
+              </div>
+            </div>
+          </div>
+          <div class="garden-controls">
+            <div class="control-row">
+              <span class="control-label">Modo</span>
+              <div class="chip-row">
+                <button class="chip active" data-gmode="pretarea" onclick="setGardenMode('pretarea',this)">Pre-tarea (4-4)</button>
+                <button class="chip" data-gmode="presueno" onclick="setGardenMode('presueno',this)">Pre-sueño (4-6)</button>
+              </div>
+            </div>
+            <div class="control-row">
+              <span class="control-label">Duración</span>
+              <div class="chip-row">
+                <button class="chip" data-gdur="60" onclick="setGardenDuration(60,this)">1 min</button>
+                <button class="chip active" data-gdur="180" onclick="setGardenDuration(180,this)">3 min</button>
+                <button class="chip" data-gdur="300" onclick="setGardenDuration(300,this)">5 min</button>
+              </div>
+            </div>
+            <div class="control-row">
+              <span class="control-label">Opciones</span>
+              <div class="chip-row">
+                <button class="chip active" id="btnGuideToggle" onclick="toggleGuide()">Guía: sí</button>
+                <button class="chip" id="btnSoundToggle" onclick="toggleGardenSound()">Pad Lydian: no</button>
+                <button class="chip" id="btnRainToggle" onclick="toggleRain()">Lluvia: no</button>
+                <button class="chip" id="btnGardenView" onclick="toggleGardenOnly()">Solo ver</button>
+              </div>
+            </div>
+            <p class="muted small" id="modeHint" style="margin:4px 0 0">Pre-tarea: respiración balanceada para enfocarte con calma.</p>
+            <div class="actions-row center">
+              <button class="btn btn-primary" id="breathBtn" onclick="toggleBreath()">Empezar</button>
+              <button class="btn btn-ghost" onclick="resetGarden()">Reiniciar</button>
+            </div>
+            <p class="muted small center" id="breathCount" aria-live="polite"></p>
+            <p class="muted small center" id="gardenMsg" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="card" id="gardenCheckin" style="display:none">
+          <h2>¿Cómo se siente tu cuerpo?</h2>
+          <p class="muted">Elige el que más se parece. No hay respuesta correcta.</p>
+          <div class="checkin-row">
+            <button class="checkin-btn" onclick="pickCheckin('alto','Kiki (con mucha energía)')"><span class="checkin-face kiki">▲</span><span class="checkin-name">Con energía</span><span class="checkin-note">rápido / intenso</span></button>
+            <button class="checkin-btn" onclick="pickCheckin('medio','En medio')"><span class="checkin-face medio">●</span><span class="checkin-name">En medio</span><span class="checkin-note">ni mucho ni poco</span></button>
+            <button class="checkin-btn" onclick="pickCheckin('calma','Bouba (calma)')"><span class="checkin-face bouba">◯</span><span class="checkin-name">Calma</span><span class="checkin-note">suave / tranquilo</span></button>
+          </div>
+          <p class="muted small" id="checkinMsg" aria-live="polite" style="margin-top:10px"></p>
+          <div class="actions-row center" style="margin-top:14px">
+            <button class="btn btn-primary" onclick="go('routine')">Ir a mi rutina (Primero / Después)</button>
+            <button class="btn btn-ghost" onclick="go('home')">Ir al inicio</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Otras pausas</h2>
+          <div class="pause-grid">
+            <button class="pause-btn" onclick="sayPause('Tomar agua. Un sorbo lento.')"><span>💧</span>Tomar agua</button>
+            <button class="pause-btn" onclick="sayPause('Apretar una almohada. Fuerte, luego suave.')"><span>🛏️</span>Apretar almohada</button>
+            <button class="pause-btn" onclick="sayPause('Contar hasta cinco. Uno, dos, tres, cuatro, cinco.')"><span>✋</span>Contar a 5</button>
+            <button class="pause-btn" onclick="sayPause('Ir a un rincón tranquilo por un momento.')"><span>🏠</span>Rincón tranquilo</button>
+          </div>
+          <p class="muted small" id="pauseMsg" aria-live="polite" style="margin-top:12px"></p>
+        </div>
+
+        <div class="card" style="background:#fbf9f2;border-color:#ece6d2">
+          <h2>Nota amable</h2>
+          <p class="muted small">Esta pausa es un apoyo de regulación, no un tratamiento ni un diagnóstico. Si no te sirve hoy, está bien. Puedes solo mirar el jardín o elegir otra pausa.</p>
+        </div>
+      </section>
+
+      <!-- ESTADO -->
+      <section class="screen" id="screen-estado">
+        <div class="screen-head">
+          <button class="back-btn" onclick="go('home')">← Inicio</button>
+          <h1>¿Cómo estoy?</h1>
+          <p class="muted">Elige el monstruito que se parece a cómo está tu cuerpo ahora. No hay respuesta correcta.</p>
+        </div>
+
+        <div class="card">
+          <p class="eyebrow">Semáforo de estado</p>
+          <h2>Mi cuerpo está así…</h2>
+          <div class="estado-grid">
+            <button class="estado-btn" onclick="pickEstado('alto')">
+              <div class="estado-monster kiki" aria-hidden="true">
+                <svg viewBox="0 0 80 80" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="40,8 50,28 72,28 54,42 62,64 40,50 18,64 26,42 8,28 30,28" fill="#f2c49a" stroke="#d98a5a" stroke-width="2"/>
+                  <circle cx="33" cy="38" r="3" fill="#5a3a2a"/><circle cx="47" cy="38" r="3" fill="#5a3a2a"/>
+                  <path d="M34 50 L40 46 L46 50" fill="none" stroke="#5a3a2a" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="estado-name">Con mucha energía</div>
+              <div class="estado-desc">rápido · intenso · mucho</div>
+            </button>
+            <button class="estado-btn" onclick="pickEstado('medio')">
+              <div class="estado-monster medio" aria-hidden="true">
+                <svg viewBox="0 0 80 80" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="14" y="14" width="52" height="52" rx="16" fill="#e8e2c8" stroke="#b8ad7a" stroke-width="2"/>
+                  <circle cx="32" cy="36" r="3" fill="#5a5640"/><circle cx="48" cy="36" r="3" fill="#5a5640"/>
+                  <line x1="34" y1="50" x2="46" y2="50" stroke="#5a5640" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="estado-name">En medio</div>
+              <div class="estado-desc">ni mucho ni poco · cambiante</div>
+            </button>
+            <button class="estado-btn" onclick="pickEstado('calma')">
+              <div class="estado-monster bouba" aria-hidden="true">
+                <svg viewBox="0 0 80 80" width="72" height="72" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M40 12 C58 12 68 26 68 42 C68 60 56 68 40 68 C24 68 12 60 12 42 C12 26 22 12 40 12 Z" fill="#c9ddcf" stroke="#7fa68e" stroke-width="2"/>
+                  <circle cx="32" cy="38" r="3" fill="#3f5a4a"/><circle cx="48" cy="38" r="3" fill="#3f5a4a"/>
+                  <path d="M34 48 Q40 54 46 48" fill="none" stroke="#3f5a4a" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="estado-name">Calma</div>
+              <div class="estado-desc">suave · tranquilo · disponible</div>
+            </button>
+          </div>
+          <div class="actions-row center" style="margin-top:8px">
+            <button class="btn btn-ghost btn-sm" onclick="pickEstado('nose')">No sé / no quiero elegir</button>
+          </div>
+        </div>
+
+        <div class="card" id="estadoResult" style="display:none" aria-live="polite">
+          <h2 id="estadoResultTitle"></h2>
+          <p id="estadoResultText"></p>
+          <div id="estadoHelps" class="help-options"></div>
+          <p class="muted small" id="estadoAfter" style="margin-top:12px"></p>
+        </div>
+
+        <div class="card" style="background:#fbf9f2;border-color:#ece6d2">
+          <h2>Para quien acompaña</h2>
+          <p class="muted small">Refleja sin juzgar: “Veo que elegiste… gracias por avisar”. No preguntes “¿por qué?” en el momento intenso. Ofrece 2–3 opciones, no más. Si hay riesgo o crisis, usa el <button class="link-btn" onclick="go('help')">semáforo de ayuda</button>.</p>
+        </div>
+      </section>
+
+      <!-- HELP -->
+      <section class="screen" id="screen-help">
+        <div class="screen-head">
+          <button class="back-btn" onclick="go('home')">← Inicio</button>
+          <h1>Ayuda</h1>
+          <p class="muted">Información clara y honesta.</p>
+        </div>
+        <div class="card important">
+          <h2>Esto es apoyo en casa</h2>
+          <p>Calma y Palabras ofrece actividades psicoeducativas para acompañar lenguaje, rutinas y regulación emocional. <strong>No da diagnósticos, no sustituye terapia ni valoración profesional.</strong></p>
+        </div>
+        <div class="card">
+          <h2>Semáforo: ¿cuándo buscar ayuda profesional?</h2>
+          <div class="semaforo">
+            <div class="sem-row"><span class="sem-dot green"></span><div><strong>Verde — practicar en casa</strong><p class="muted small">Quieres ideas para apoyar comunicación, rutinas o calma en el día a día.</p></div></div>
+            <div class="sem-row"><span class="sem-dot yellow"></span><div><strong>Amarillo — conviene pedir orientación</strong><p class="muted small">Te preocupa el habla, la atención o la regulación por más de 3–6 meses, o interfiere con casa/escuela.</p></div></div>
+            <div class="sem-row"><span class="sem-dot red"></span><div><strong>Rojo — busca ayuda pronto</strong><p class="muted small">Hay regresión marcada, riesgo, crisis o daño. Contacta a un profesional o servicios de urgencia.</p></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Contacto profesional</h2>
+          <p>Oscar Manuel Robledo Cortés · Psicólogo · Céd. 13791687</p>
+          <p class="muted">Psicoterapia Gestalt infantil y adolescentes · En línea (Monterrey, MX)</p>
+          <div class="actions-row">
+            <a class="btn btn-primary" href="https://wa.me/528119243005?text=Hola%2C%20me%20interesa%20recibir%20orientaci%C3%B3n%20sobre%20atenci%C3%B3n%20y%20regulaci%C3%B3n%20infantil." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+            <a class="btn btn-ghost" href="https://oscarrobledo.qtzl.cloud" target="_blank" rel="noopener">Ver sitio</a>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Privacidad</h2>
+          <p>Tus datos se quedan en este dispositivo (perfil y progreso). No hay cuentas, no hay rastreo, no se envía información del niño a ningún servidor.</p>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="screen" id="screen-settings">
+        <div class="screen-head">
+          <button class="back-btn" onclick="go('home')">← Inicio</button>
+          <h1>Ajustes</h1>
+        </div>
+        <div class="card">
+          <h2>Perfil (opcional)</h2>
+          <label class="field"><span>Nombre/apodo</span><input id="setName" type="text" placeholder="Ej. Sofi" maxlength="24"></label>
+          <label class="field"><span>Edad</span>
+            <select id="setAge">
+              <option value="">Elegir</option>
+              <option value="3-5">3–5 años</option>
+              <option value="6-8">6–8 años</option>
+              <option value="9-10">9–10 años</option>
+            </select>
+          </label>
+          <div class="field"><span>Quiero apoyar</span>
+            <div class="checkrow"><label><input type="checkbox" id="g_lenguaje"> Habla/lenguaje</label></div>
+            <div class="checkrow"><label><input type="checkbox" id="g_atencion"> Atención/rutinas</label></div>
+            <div class="checkrow"><label><input type="checkbox" id="g_regulacion"> Emociones/regulación</label></div>
+          </div>
+          <div class="actions-row">
+            <button class="btn btn-primary" onclick="saveSettings()">Guardar</button>
+            <button class="btn btn-ghost" onclick="clearData()">Borrar datos del dispositivo</button>
+          </div>
+          <p class="muted small" id="settingsMsg" aria-live="polite"></p>
+        </div>
+        <div class="card">
+          <h2>Accesibilidad</h2>
+          <div class="checkrow"><label><input type="checkbox" id="setBigText" onchange="applyA11y()"> Texto grande</label></div>
+          <div class="checkrow"><label><input type="checkbox" id="setContrast" onchange="applyA11y()"> Alto contraste</label></div>
+          <div class="checkrow"><label><input type="checkbox" id="setAudio" checked onchange="applyA11y()"> Audio (voz)</label></div>
+        </div>
+        <div class="card">
+          <h2>Sobre esta app</h2>
+          <p class="muted small">Calma y Palabras v1.0 — MVP gratuito, local-first. Contenido psicoeducativo elaborado con base en estrategias mediadas por padres (lenguaje, estructura visual, regulación). Responsable clínico: Oscar Manuel Robledo Cortés, Psicólogo, Céd. 13791687.</p>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-btn active" data-nav="home" onclick="go('home')"><span class="nav-icon">⌂</span><span>Hoy</span></button>
+      <button class="nav-btn" data-nav="estado" onclick="go('estado')"><span class="nav-icon">◐</span><span>¿Cómo estoy?</span></button>
+      <button class="nav-btn" data-nav="activities" onclick="go('activities')"><span class="nav-icon">✦</span><span>Actividades</span></button>
+      <button class="nav-btn" data-nav="calm" onclick="go('calm')"><span class="nav-icon">◌</span><span>Calma</span></button>
+      <button class="nav-btn" data-nav="help" onclick="go('help')"><span class="nav-icon">?</span><span>Ayuda</span></button>
+    </nav>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
