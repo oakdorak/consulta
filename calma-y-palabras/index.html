@@ -62,6 +62,16 @@
             <div class="action-title">Tablero para comunicar</div>
             <div class="action-desc">Quiero, ayuda, me siento…</div>
           </button>
+          <button class="action-card" onclick="go('noche')">
+            <div class="action-icon" style="background:#eceaf3;color:#5f5a86">☾</div>
+            <div class="action-title">Rutina de noche</div>
+            <div class="action-desc">Bajar revoluciones y prepararse para dormir</div>
+          </button>
+          <button class="action-card" onclick="go('recursos')">
+            <div class="action-icon" style="background:#f6f1e3;color:#7a6a45">♡</div>
+            <div class="action-title">Más apoyo</div>
+            <div class="action-desc">Juegos, contacto y recursos</div>
+          </button>
         </div>
 
         <div class="card">
@@ -189,6 +199,18 @@
           <p class="muted">No hay prisa. Sigue la guía si te ayuda. Si no, solo mira el jardín.</p>
         </div>
 
+        <div class="card" id="gardenBefore">
+          <p class="eyebrow">Antes de empezar (opcional)</p>
+          <h2>¿Cómo se siente tu cuerpo ahora?</h2>
+          <p class="muted small">Notarlo ayuda a ver si la pausa te sirve. No hay respuesta correcta.</p>
+          <div class="checkin-row">
+            <button class="checkin-btn" data-before="alto" onclick="pickCheckinBefore('alto','Kiki (con mucha energía)')"><span class="checkin-face kiki">▲</span><span class="checkin-name">Con energía</span><span class="checkin-note">rápido / intenso</span></button>
+            <button class="checkin-btn" data-before="medio" onclick="pickCheckinBefore('medio','En medio')"><span class="checkin-face medio">●</span><span class="checkin-name">En medio</span><span class="checkin-note">ni mucho ni poco</span></button>
+            <button class="checkin-btn" data-before="calma" onclick="pickCheckinBefore('calma','Bouba (calma)')"><span class="checkin-face bouba">◯</span><span class="checkin-name">Calma</span><span class="checkin-note">suave / tranquilo</span></button>
+          </div>
+          <p class="muted small" id="checkinBeforeMsg" aria-live="polite" style="margin-top:10px"></p>
+        </div>
+
         <div class="card garden-card">
           <div class="garden-top">
             <div>
@@ -242,17 +264,18 @@
         </div>
 
         <div class="card" id="gardenCheckin" style="display:none">
-          <h2>¿Cómo se siente tu cuerpo?</h2>
+          <p class="eyebrow">Después de la pausa</p>
+          <h2>¿Cómo se siente tu cuerpo ahora?</h2>
           <p class="muted">Elige el que más se parece. No hay respuesta correcta.</p>
           <div class="checkin-row">
-            <button class="checkin-btn" onclick="pickCheckin('alto','Kiki (con mucha energía)')"><span class="checkin-face kiki">▲</span><span class="checkin-name">Con energía</span><span class="checkin-note">rápido / intenso</span></button>
-            <button class="checkin-btn" onclick="pickCheckin('medio','En medio')"><span class="checkin-face medio">●</span><span class="checkin-name">En medio</span><span class="checkin-note">ni mucho ni poco</span></button>
-            <button class="checkin-btn" onclick="pickCheckin('calma','Bouba (calma)')"><span class="checkin-face bouba">◯</span><span class="checkin-name">Calma</span><span class="checkin-note">suave / tranquilo</span></button>
+            <button class="checkin-btn" data-after="alto" onclick="pickCheckin('alto','Kiki (con mucha energía)')"><span class="checkin-face kiki">▲</span><span class="checkin-name">Con energía</span><span class="checkin-note">rápido / intenso</span></button>
+            <button class="checkin-btn" data-after="medio" onclick="pickCheckin('medio','En medio')"><span class="checkin-face medio">●</span><span class="checkin-name">En medio</span><span class="checkin-note">ni mucho ni poco</span></button>
+            <button class="checkin-btn" data-after="calma" onclick="pickCheckin('calma','Bouba (calma)')"><span class="checkin-face bouba">◯</span><span class="checkin-name">Calma</span><span class="checkin-note">suave / tranquilo</span></button>
           </div>
           <p class="muted small" id="checkinMsg" aria-live="polite" style="margin-top:10px"></p>
           <div class="actions-row center" style="margin-top:14px">
             <button class="btn btn-primary" onclick="go('routine')">Ir a mi rutina (Primero / Después)</button>
-            <button class="btn btn-ghost" onclick="go('home')">Ir al inicio</button>
+            <button class="btn btn-ghost" onclick="go('noche')">Ir a rutina de noche</button>
           </div>
         </div>
 
@@ -337,6 +360,107 @@
         </div>
       </section>
 
+      <!-- RUTINA DE NOCHE -->
+      <section class="screen" id="screen-noche">
+        <div class="screen-head">
+          <button class="back-btn" onclick="go('home')">← Inicio</button>
+          <h1>Rutina de noche</h1>
+          <p class="muted">Bajar revoluciones poco a poco. No hay prisa. Cada paso pequeño ayuda al cuerpo a saber que ya viene el descanso.</p>
+        </div>
+
+        <div class="card soft">
+          <p class="eyebrow">Bajar revoluciones</p>
+          <h2>Pasos suaves para la noche</h2>
+          <p class="muted small">Puedes hacer todos o solo uno. Lo que alcances hoy está bien.</p>
+          <ol class="steps night-steps">
+            <li>
+              <strong>Avisar al cuerpo</strong>
+              <p class="muted small">Baja luces y ruido. Di con calma: "Ya casi es hora de descansar".</p>
+              <button class="chip" id="nightStep1" onclick="nightStepDone(1,this)">Listo</button>
+            </li>
+            <li>
+              <strong>Rutina de noche</strong>
+              <p class="muted small">Primero baño y pijama. Después cuento y dormir. Una cosa a la vez.</p>
+              <div class="actions-row" style="margin:8px 0 0">
+                <button class="btn btn-ghost btn-sm" onclick="goRoutinePreset('dormir')">Ver rutina</button>
+                <button class="chip" id="nightStep2" onclick="nightStepDone(2,this)">Listo</button>
+              </div>
+            </li>
+            <li>
+              <strong>Respirar suave</strong>
+              <p class="muted small">Respiración pre-sueño (4-6): exhalar más largo ayuda a bajar la energía. 1 a 3 minutos.</p>
+              <div class="actions-row" style="margin:8px 0 0">
+                <button class="btn btn-primary btn-sm" onclick="startNightBreath()">Abrir jardín en modo pre-sueño</button>
+                <button class="chip" id="nightStep3" onclick="nightStepDone(3,this)">Listo</button>
+              </div>
+            </li>
+            <li>
+              <strong>Cuento o calma</strong>
+              <p class="muted small">Una historia corta y suave, o solo silencio. Puedes escucharla con voz.</p>
+              <div class="actions-row" style="margin:8px 0 0">
+                <button class="btn btn-ghost btn-sm" onclick="playNightStory()">🔊 Escuchar cuento de calma</button>
+                <button class="chip" id="nightStep4" onclick="nightStepDone(4,this)">Listo</button>
+              </div>
+              <p class="muted small" id="nightStoryText" style="margin-top:10px;display:none"></p>
+            </li>
+            <li>
+              <strong>A descansar</strong>
+              <p class="muted small">"Hiciste suficiente por hoy. Tu cuerpo puede descansar."</p>
+              <button class="chip" id="nightStep5" onclick="nightStepDone(5,this)">Listo</button>
+            </li>
+          </ol>
+          <p class="muted small center" id="nightMsg" aria-live="polite" style="margin-top:14px"></p>
+        </div>
+
+        <div class="card" style="background:#fbf9f2;border-color:#ece6d2">
+          <h2>Nota amable</h2>
+          <p class="muted small">La rutina de noche es un apoyo de regulación. No sustituye indicaciones médicas ni terapia. Si el sueño es difícil por mucho tiempo, conviene pedir orientación profesional.</p>
+        </div>
+      </section>
+
+      <!-- MAS APOYO / RECURSOS -->
+      <section class="screen" id="screen-recursos">
+        <div class="screen-head">
+          <button class="back-btn" onclick="go('home')">← Inicio</button>
+          <h1>Más apoyo</h1>
+          <p class="muted">Recursos y contacto. Todo opcional.</p>
+        </div>
+
+        <div class="card">
+          <h2>Hablar con Oscar</h2>
+          <p>Si quieres orientación para tu hijo o hija (atención, regulación, lenguaje, emociones), puedes escribirme.</p>
+          <p class="muted small">Oscar Manuel Robledo Cortés · Psicólogo · Céd. 13791687 · Monterrey, MX (en línea)</p>
+          <div class="actions-row">
+            <a class="btn btn-primary" href="https://wa.me/528119243005?text=Hola%2C%20vi%20Calma%20y%20Palabras%20y%20me%20gustar%C3%ADa%20recibir%20orientaci%C3%B3n." target="_blank" rel="noopener">Escribir por WhatsApp</a>
+            <a class="btn btn-ghost" href="https://oscarrobledo.qtzl.cloud" target="_blank" rel="noopener">Ver sitio</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Juegos neuro-seguros (Neurodivertidos)</h2>
+          <p class="muted small">Juegos gratuitos, sin presión, para practicar emociones, turnos, calma y habilidades sociales. Funcionan en el navegador.</p>
+          <div class="resource-list">
+            <a class="resource-link" href="https://oakdorak.github.io/slime-legion-kids-collection/semaforo-slime/" target="_blank" rel="noopener">
+              <span class="resource-icon" style="background:#eef5f0;color:#4f7a63">◐</span>
+              <div><div class="resource-name">Semáforo del Slime</div><div class="resource-desc">Reconocer cómo me siento (Kiki / medio / Bouba)</div></div>
+            </a>
+            <a class="resource-link" href="https://oakdorak.github.io/slime-legion-kids-collection/mimica-emociones/" target="_blank" rel="noopener">
+              <span class="resource-icon" style="background:#f0ecf6;color:#6f5f8f">☺</span>
+              <div><div class="resource-name">Mímica Mágica</div><div class="resource-desc">Practicar emociones con la cara (cámara opcional, privada)</div></div>
+            </a>
+            <a class="resource-link" href="https://oakdorak.github.io/slime-legion-kids-collection/" target="_blank" rel="noopener">
+              <span class="resource-icon" style="background:#edf3f6;color:#5f7a8a">✦</span>
+              <div><div class="resource-name">Ver todos los juegos</div><div class="resource-desc">Colección Neurodivertidos / Slime Legion</div></div>
+            </a>
+          </div>
+        </div>
+
+        <div class="card" style="background:#fbf9f2;border-color:#ece6d2">
+          <h2>Nota</h2>
+          <p class="muted small">Estos recursos son de apoyo. No sustituyen valoración ni terapia. Si hay una situación urgente o de riesgo, busca ayuda profesional o servicios de urgencia de tu localidad.</p>
+        </div>
+      </section>
+
       <!-- HELP -->
       <section class="screen" id="screen-help">
         <div class="screen-head">
@@ -366,8 +490,17 @@
           </div>
         </div>
         <div class="card">
+          <h2>Mi registro (solo en este dispositivo)</h2>
+          <p class="muted small">Un registro suave para notar cómo se siente el cuerpo antes y después de las pausas. No se envía a ningún lugar.</p>
+          <div id="checkinSummary" class="checkin-summary"></div>
+          <div class="actions-row" style="margin-top:10px">
+            <button class="btn btn-ghost btn-sm" onclick="clearCheckins()">Borrar registro</button>
+          </div>
+        </div>
+
+        <div class="card">
           <h2>Privacidad</h2>
-          <p>Tus datos se quedan en este dispositivo (perfil y progreso). No hay cuentas, no hay rastreo, no se envía información del niño a ningún servidor.</p>
+          <p>Tus datos se quedan en este dispositivo (perfil, progreso y registro de pausas). No hay cuentas, no hay rastreo, no se envía información del niño a ningún servidor.</p>
         </div>
       </section>
 
@@ -407,7 +540,7 @@
         </div>
         <div class="card">
           <h2>Sobre esta app</h2>
-          <p class="muted small">Calma y Palabras v1.0 — MVP gratuito, local-first. Contenido psicoeducativo elaborado con base en estrategias mediadas por padres (lenguaje, estructura visual, regulación). Responsable clínico: Oscar Manuel Robledo Cortés, Psicólogo, Céd. 13791687.</p>
+          <p class="muted small">Calma y Palabras v1.1 — gratuito, local-first. Contenido psicoeducativo elaborado con base en estrategias mediadas por padres (lenguaje, estructura visual, regulación, rutinas de sueño). Responsable clínico: Oscar Manuel Robledo Cortés, Psicólogo, Céd. 13791687.</p>
         </div>
       </section>
     </main>

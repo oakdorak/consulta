@@ -49,10 +49,18 @@ let timer = {total:300, left:300, running:false, id:null};
 let breath = {running:false, phase:'ready', count:0, id:null};
 
 function loadState(){
-  try{ return JSON.parse(localStorage.getItem(STATE_KEY)) || defaultState(); }catch(e){ return defaultState(); }
+  try{
+    const s = JSON.parse(localStorage.getItem(STATE_KEY)) || defaultState();
+    // compat: estados guardados antes de "checkins"
+    if(!Array.isArray(s.checkins)) s.checkins = [];
+    if(!s.profile) s.profile = {name:'',age:'',goals:[]};
+    if(!s.settings) s.settings = {bigText:false,contrast:false,audio:true};
+    if(!Array.isArray(s.progress)) s.progress = [];
+    return s;
+  }catch(e){ return defaultState(); }
 }
 function defaultState(){
-  return {profile:{name:'',age:'',goals:[]},settings:{bigText:false,contrast:false,audio:true},progress:[],favorites:[]};
+  return {profile:{name:'',age:'',goals:[]},settings:{bigText:false,contrast:false,audio:true},progress:[],favorites:[],checkins:[]};
 }
 function saveState(){ localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
 
@@ -62,13 +70,15 @@ function go(screen){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   const el = document.getElementById('screen-'+screen);
   if(el) el.classList.add('active');
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.nav===screen || (screen==='activity'&&b.dataset.nav==='activities') || (screen==='routine'&&b.dataset.nav==='home') || (screen==='settings'&&b.dataset.nav==='home')));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.nav===screen || (screen==='activity'&&b.dataset.nav==='activities') || (screen==='routine'&&b.dataset.nav==='home') || (screen==='settings'&&b.dataset.nav==='home') || (screen==='noche'&&b.dataset.nav==='home') || (screen==='recursos'&&b.dataset.nav==='home')));
   if(screen==='home') renderHome();
   if(screen==='activities') renderActivities();
   if(screen==='caa') renderCAA();
   if(screen==='routine') renderRoutine();
   if(screen==='calm') initGarden();
   if(screen==='settings') renderSettings();
+  if(screen==='help') renderCheckinSummary();
+  if(screen==='noche') renderNoche();
   window.scrollTo({top:0,behavior:'smooth'});
   const main = document.getElementById('main'); if(main) main.focus({preventScroll:true});
 }
@@ -192,14 +202,16 @@ function showSay(text){ document.getElementById('sayText').textContent = text; }
 function speakSay(){ const t=document.getElementById('sayText').textContent; if(t) speak(t); }
 
 /* ROUTINE */
+let selectedRoutineId = 'tarea';
 function renderRoutine(){
   const wrap=document.getElementById('routineChoices'); wrap.innerHTML='';
   ROUTINES.forEach(r=>{
-    const b=document.createElement('button'); b.className='chip'+(r.id==='tarea'?' active':''); b.textContent=r.title;
-    b.onclick=()=>{ document.querySelectorAll('.routine-choices .chip').forEach(c=>c.classList.remove('active')); b.classList.add('active'); selectRoutine(r); };
+    const b=document.createElement('button'); b.className='chip'+(r.id===selectedRoutineId?' active':''); b.textContent=r.title;
+    b.onclick=()=>{ selectedRoutineId=r.id; document.querySelectorAll('.routine-choices .chip').forEach(c=>c.classList.remove('active')); b.classList.add('active'); selectRoutine(r); };
     wrap.appendChild(b);
   });
-  selectRoutine(ROUTINES[0]);
+  const r = ROUTINES.find(x=>x.id===selectedRoutineId) || ROUTINES[0];
+  selectRoutine(r);
   updateTimerUI();
 }
 function selectRoutine(r){
@@ -233,6 +245,65 @@ function toggleTimer(){
   },1000);
 }
 function resetTimer(){ timer.running=false; clearInterval(timer.id); timer.left=timer.total; document.getElementById('timerToggle').textContent='Iniciar'; document.getElementById('timerMsg').textContent=''; updateTimerUI(); }
+
+/* RUTINA DE NOCHE */
+const NIGHT_STORIES = [
+  'Una nube suave se mueve despacio por el cielo. Va lento, muy lento. Debajo, todo está tranquilo. Tu cuerpo puede descansar. Tu respiración es suave. Poco a poco, todo se calma.',
+  'Una tortuguita camina despacio hacia su casa. Paso a paso. No hay prisa. Llega a su cama, se acomoda y cierra los ojos. Todo está bien. Es hora de descansar.',
+  'Imagina una luz tibia, como una mantita. Cubre tus pies, tus piernas, tu pancita, tus brazos. Estás seguro. Estás a salvo. Puedes descansar.'
+];
+
+function renderNoche(){
+  document.getElementById('nightMsg').textContent = '';
+  const st = document.getElementById('nightStoryText');
+  if(st){ st.style.display='none'; st.textContent=''; }
+}
+
+function nightStepDone(n, el){
+  if(el){ el.classList.toggle('active'); el.textContent = el.classList.contains('active') ? '✓ Listo' : 'Listo'; }
+  const done = [1,2,3,4,5].filter(i=>{ const b=document.getElementById('nightStep'+i); return b && b.classList.contains('active'); }).length;
+  const msg = document.getElementById('nightMsg');
+  if(msg){
+    if(done===5) msg.textContent = 'Listo. Hiciste tu rutina de noche. Buen descanso.';
+    else if(done>0) msg.textContent = `Vas ${done} de 5 pasos. A tu ritmo.`;
+    else msg.textContent = '';
+  }
+  if(done===5) speak('Listo. Buen descanso.');
+}
+
+function goRoutinePreset(id){
+  selectedRoutineId = id;
+  go('routine');
+}
+
+function startNightBreath(){
+  // preparar jardín en modo pre-sueño y duración suave
+  pauseGarden();
+  garden.mode = 'presueno';
+  garden.inhaleSec = 4;
+  garden.exhaleSec = 6;
+  garden.duration = 180;
+  garden.left = 180;
+  garden.phase = 'ready';
+  garden.onlyView = false;
+  garden.guide = true;
+  document.querySelectorAll('[data-gmode]').forEach(c=>c.classList.toggle('active', c.dataset.gmode==='presueno'));
+  document.querySelectorAll('[data-gdur]').forEach(c=>c.classList.toggle('active', Number(c.dataset.gdur)===180));
+  const step = document.getElementById('nightStep3');
+  if(step){ step.classList.add('active'); step.textContent='✓ Listo'; }
+  go('calm');
+  const msg = document.getElementById('gardenMsg');
+  if(msg) msg.textContent = 'Modo pre-sueño listo (4-6). Cuando quieras, toca Empezar.';
+  setGuideText('Listo','Pre-sueño: exhala más largo');
+  updateGardenUI();
+}
+
+function playNightStory(){
+  const pick = NIGHT_STORIES[Math.floor(Math.random()*NIGHT_STORIES.length)];
+  const el = document.getElementById('nightStoryText');
+  if(el){ el.style.display='block'; el.textContent = pick; }
+  speak(pick);
+}
 
 /* GARDEN / BREATH */
 let garden = {running:false, phase:'ready', duration:180, left:180, tId:null, guide:true, sound:false, rain:false, onlyView:false, raf:null, ctx:null, dpr:1, w:0, h:0, critters:[], calm:0.55, breath:0, lastTs:0, cycleId:null, soundOn:false, mode:'pretarea', inhaleSec:4, exhaleSec:4};
@@ -591,12 +662,28 @@ function stopPad(){
     }
   }catch(e){ padGain=null; padOscs=[]; }
 }
+function recordCheckin(moment, kind, label){
+  if(!Array.isArray(state.checkins)) state.checkins=[];
+  state.checkins.push({date:todayStr(), ts:Date.now(), moment, kind, label: label||kind});
+  // keep last 120
+  if(state.checkins.length>120) state.checkins = state.checkins.slice(-120);
+  saveState();
+}
+
+function pickCheckinBefore(kind, label){
+  document.querySelectorAll('[data-before]').forEach(b=>b.classList.toggle('selected', b.dataset.before===kind));
+  const msgs={alto:'Gracias por notarlo. Vamos a ir suave, a tu ritmo.', medio:'Gracias por notarlo. Vamos paso a paso.', calma:'Qué bueno notarlo. Vamos a cuidar esa calma.'};
+  const el = document.getElementById('checkinBeforeMsg');
+  if(el) el.textContent = (msgs[kind] || 'Gracias por notarlo.') + ' (Guardado en este dispositivo.)';
+  recordCheckin('antes', kind, label);
+  speak(msgs[kind] || 'Gracias por notarlo.');
+}
+
 function pickCheckin(kind, label){
-  document.querySelectorAll('.checkin-btn').forEach(b=>b.classList.remove('selected'));
-  const map={alto:0,medio:1,calma:2};
-  const btns=document.querySelectorAll('.checkin-btn'); if(btns[map[kind]]) btns[map[kind]].classList.add('selected');
+  document.querySelectorAll('[data-after]').forEach(b=>b.classList.toggle('selected', b.dataset.after===kind));
   const msgs={alto:'Gracias por notarlo. Está bien sentir mucha energía. Podemos ir suave.', medio:'Gracias. Estar en medio también está bien.', calma:'Qué bonito. Llevamos esta calma con nosotros.'};
   document.getElementById('checkinMsg').textContent = msgs[kind] || 'Gracias por notarlo.';
+  recordCheckin('despues', kind, label);
   speak(msgs[kind]);
 }
 
@@ -671,6 +758,9 @@ function pickEstado(kind){
     helps.appendChild(b);
   });
   speak(d.text);
+  recordCheckin('estado', kind, d.title);
+  const count = (state.checkins||[]).filter(c=>c.date===todayStr() && c.moment==='estado').length;
+  after.textContent = d.after + (count ? ` (Registrado en este dispositivo.)` : '');
   res.scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 function sayEstado(text){
@@ -710,6 +800,43 @@ function clearData(){
   if(!confirm('¿Borrar perfil y progreso guardado en este dispositivo?')) return;
   localStorage.removeItem(STATE_KEY); state=defaultState(); applyA11y(); renderSettings(); renderHome();
   document.getElementById('settingsMsg').textContent = 'Datos borrados de este dispositivo.';
+}
+
+function clearCheckins(){
+  if(!confirm('¿Borrar el registro de estados guardado en este dispositivo?')) return;
+  state.checkins = [];
+  saveState();
+  renderCheckinSummary();
+}
+
+function renderCheckinSummary(){
+  const el = document.getElementById('checkinSummary');
+  if(!el) return;
+  const items = (state.checkins||[]).slice().reverse();
+  if(!items.length){
+    el.innerHTML = '<p class="muted small">Aún no hay registros. Cuando uses "¿Cómo estoy?" o la pausa del jardín, podrás ver aquí un resumen suave.</p>';
+    return;
+  }
+  const last7 = items.filter(c=>{ const d=new Date(c.ts||Date.now()); return (Date.now()-d.getTime()) < 7*86400000; });
+  const counts = {alto:0, medio:0, calma:0, nose:0};
+  last7.forEach(c=>{ counts[c.kind] = (counts[c.kind]||0)+1; });
+  const label = {alto:'Con energía (Kiki)', medio:'En medio', calma:'Calma (Bouba)', nose:'No sé'};
+  const recent = items.slice(0,5).map(c=>{
+    const when = new Date(c.ts||Date.now());
+    const hh = String(when.getHours()).padStart(2,'0')+':'+String(when.getMinutes()).padStart(2,'0');
+    const mom = {antes:'antes de pausa', despues:'después de pausa', estado:'¿Cómo estoy?'}[c.moment] || c.moment;
+    return `<li><span class="reg-dot ${c.kind}"></span><span>${c.date} ${hh} · ${mom}: <strong>${label[c.kind]||c.kind}</strong></span></li>`;
+  }).join('');
+  el.innerHTML = `
+    <div class="reg-stats">
+      <div class="reg-stat"><div class="reg-num">${last7.length}</div><div class="reg-lbl">registros (7 días)</div></div>
+      <div class="reg-stat"><div class="reg-num">${counts.calma||0}</div><div class="reg-lbl">calma</div></div>
+      <div class="reg-stat"><div class="reg-num">${counts.medio||0}</div><div class="reg-lbl">en medio</div></div>
+      <div class="reg-stat"><div class="reg-num">${counts.alto||0}</div><div class="reg-lbl">mucha energía</div></div>
+    </div>
+    <p class="muted small" style="margin:10px 0 6px"><strong>Últimos registros</strong></p>
+    <ul class="reg-list">${recent}</ul>
+    <p class="muted small" style="margin-top:10px">Esto no es diagnóstico. Solo ayuda a notar patrones con cariño.</p>`;
 }
 
 /* INIT */

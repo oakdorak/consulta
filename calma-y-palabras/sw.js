@@ -1,4 +1,4 @@
-const CACHE = 'calma-y-palabras-v5-semaforo-estado';
+const CACHE = 'calma-y-palabras-v6-noche-registro-recursos';
 const ASSETS = [
   './',
   './index.html',
