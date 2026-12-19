@@ -1,4 +1,4 @@
-const CACHE = 'calma-y-palabras-v6-noche-registro-recursos';
+const CACHE = 'calma-y-palabras-v7-foco-kikibouba';
 const ASSETS = [
   './',
   './index.html',

@@ -62,6 +62,11 @@
             <div class="action-title">Tablero para comunicar</div>
             <div class="action-desc">Quiero, ayuda, me siento…</div>
           </button>
+          <button class="action-card" onclick="go('foco')">
+            <div class="action-icon" style="background:#eef5f0;color:#4f7a63">◎</div>
+            <div class="action-title">Una cosa a la vez</div>
+            <div class="action-desc">Un paso, un tiempo corto, sin presión</div>
+          </button>
           <button class="action-card" onclick="go('noche')">
             <div class="action-icon" style="background:#eceaf3;color:#5f5a86">☾</div>
             <div class="action-title">Rutina de noche</div>
@@ -123,6 +128,35 @@
           <h2>Tip para quien acompaña</h2>
           <p id="actTip"></p>
         </div>
+
+        <div class="card" id="actMonsterGuide" style="display:none">
+          <h2>Guía de monstruitos</h2>
+          <p class="muted small">Puedes usar estos monstruitos para señalar cómo se siente el cuerpo. Es el mismo lenguaje del semáforo “¿Cómo estoy?”.</p>
+          <div class="monster-guide">
+            <div class="monster-guide-item">
+              <div class="estado-monster kiki" aria-hidden="true" style="width:64px;height:64px">
+                <svg viewBox="0 0 80 80" width="48" height="48" xmlns="http://www.w3.org/2000/svg"><polygon points="40,8 50,28 72,28 54,42 62,64 40,50 18,64 26,42 8,28 30,28" fill="#f2c49a" stroke="#d98a5a" stroke-width="2"/><circle cx="33" cy="38" r="3" fill="#5a3a2a"/><circle cx="47" cy="38" r="3" fill="#5a3a2a"/><path d="M34 50 L40 46 L46 50" fill="none" stroke="#5a3a2a" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div><strong>Kiki</strong><div class="muted small">Mucha energía / intenso</div></div>
+            </div>
+            <div class="monster-guide-item">
+              <div class="estado-monster medio" aria-hidden="true" style="width:64px;height:64px">
+                <svg viewBox="0 0 80 80" width="48" height="48" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="14" width="52" height="52" rx="16" fill="#e8e2c8" stroke="#b8ad7a" stroke-width="2"/><circle cx="32" cy="36" r="3" fill="#5a5640"/><circle cx="48" cy="36" r="3" fill="#5a5640"/><line x1="34" y1="50" x2="46" y2="50" stroke="#5a5640" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div><strong>En medio</strong><div class="muted small">Cambiando / ni mucho ni poco</div></div>
+            </div>
+            <div class="monster-guide-item">
+              <div class="estado-monster bouba" aria-hidden="true" style="width:64px;height:64px">
+                <svg viewBox="0 0 80 80" width="48" height="48" xmlns="http://www.w3.org/2000/svg"><path d="M40 12 C58 12 68 26 68 42 C68 60 56 68 40 68 C24 68 12 60 12 42 C12 26 22 12 40 12 Z" fill="#c9ddcf" stroke="#7fa68e" stroke-width="2"/><circle cx="32" cy="38" r="3" fill="#3f5a4a"/><circle cx="48" cy="38" r="3" fill="#3f5a4a"/><path d="M34 48 Q40 54 46 48" fill="none" stroke="#3f5a4a" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div><strong>Bouba</strong><div class="muted small">Calma / suave / tranquilo</div></div>
+            </div>
+          </div>
+          <div class="actions-row" style="margin-top:12px">
+            <button class="btn btn-ghost btn-sm" onclick="go('estado')">Abrir semáforo “¿Cómo estoy?”</button>
+          </div>
+        </div>
+
         <div class="actions-row">
           <button class="btn btn-primary" id="btnDone" onclick="markDone()">Lo hicimos</button>
           <button class="btn btn-ghost" onclick="go('activities')">Elegir otra</button>
@@ -146,6 +180,7 @@
         <div class="card" id="feelingsCard" style="display:none">
           <h2>Me siento...</h2>
           <div class="caa-grid feelings" id="feelingsGrid"></div>
+          <p class="muted small" style="margin-top:10px">También puedes usar <button class="link-btn" onclick="go('estado')">¿Cómo estoy?</button> con los monstruitos (Kiki / En medio / Bouba) para señalar la energía del cuerpo.</p>
         </div>
       </section>
 
@@ -360,6 +395,52 @@
         </div>
       </section>
 
+      <!-- UNA COSA A LA VEZ (FOCO) -->
+      <section class="screen" id="screen-foco">
+        <div class="screen-head">
+          <button class="back-btn" onclick="go('home')">← Inicio</button>
+          <h1>Una cosa a la vez</h1>
+          <p class="muted">Elige una sola cosa. Pon un tiempo corto. Cuando termine, ya fue suficiente.</p>
+        </div>
+
+        <div class="card">
+          <p class="eyebrow">Paso 1</p>
+          <h2>¿Qué vamos a hacer?</h2>
+          <p class="muted small">Una sola cosa. Puede ser pequeña.</p>
+          <div class="focus-choices" id="focusChoices"></div>
+          <label class="field" style="margin-top:12px"><span>O escribe la tuya</span>
+            <input id="focusCustom" type="text" placeholder="Ej. guardar los colores" maxlength="40">
+          </label>
+          <div class="actions-row">
+            <button class="btn btn-ghost btn-sm" onclick="useCustomFocus()">Usar esta</button>
+          </div>
+        </div>
+
+        <div class="card center-card">
+          <p class="eyebrow">Paso 2</p>
+          <h2 id="focusTaskLabel">Una cosa a la vez</h2>
+          <p class="muted small" id="focusTaskHint">Elige cuánto tiempo. Poco también cuenta.</p>
+          <div class="timer-display" id="focusDisplay">03:00</div>
+          <div class="timer-bar"><div class="timer-fill" id="focusFill"></div></div>
+          <div class="timer-controls" style="justify-content:center">
+            <button class="chip" onclick="setFocusTimer(1)">1 min</button>
+            <button class="chip" onclick="setFocusTimer(2)">2 min</button>
+            <button class="chip active" id="focus3" onclick="setFocusTimer(3)">3 min</button>
+            <button class="chip" onclick="setFocusTimer(5)">5 min</button>
+          </div>
+          <div class="actions-row center" style="margin-top:16px">
+            <button class="btn btn-primary" id="focusToggle" onclick="toggleFocusTimer()">Empezar</button>
+            <button class="btn btn-ghost" onclick="resetFocusTimer()">Reiniciar</button>
+          </div>
+          <p class="muted small center" id="focusMsg" aria-live="polite"></p>
+        </div>
+
+        <div class="card" style="background:#fbf9f2;border-color:#ece6d2">
+          <h2>Para quien acompaña</h2>
+          <p class="muted small">Una instrucción a la vez. Si se distrae, con calma vuelve a señalar la tarea: “solo esto por ahora”. Parar también está bien.</p>
+        </div>
+      </section>
+
       <!-- RUTINA DE NOCHE -->
       <section class="screen" id="screen-noche">
         <div class="screen-head">
@@ -540,7 +621,7 @@
         </div>
         <div class="card">
           <h2>Sobre esta app</h2>
-          <p class="muted small">Calma y Palabras v1.1 — gratuito, local-first. Contenido psicoeducativo elaborado con base en estrategias mediadas por padres (lenguaje, estructura visual, regulación, rutinas de sueño). Responsable clínico: Oscar Manuel Robledo Cortés, Psicólogo, Céd. 13791687.</p>
+          <p class="muted small">Calma y Palabras v1.2 — gratuito, local-first. Contenido psicoeducativo elaborado con base en estrategias mediadas por padres (lenguaje, estructura visual, regulación, rutinas de sueño y atención). Responsable clínico: Oscar Manuel Robledo Cortés, Psicólogo, Céd. 13791687.</p>
         </div>
       </section>
     </main>

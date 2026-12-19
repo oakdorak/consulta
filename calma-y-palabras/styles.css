@@ -211,3 +211,11 @@ h2{font-size:1.1rem;line-height:1.3}
 .reg-dot.medio{background:#d6c97a}
 .reg-dot.calma{background:#86b79a}
 .reg-dot.nose{background:#bbb}
+
+/* Focus */
+.focus-choices{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Monster guide */
+.monster-guide{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+@media(max-width:640px){.monster-guide{grid-template-columns:1fr}}
+.monster-guide-item{display:flex;align-items:center;gap:12px;padding:10px 8px;border:1px solid var(--line);border-radius:14px;background:#fafaf7}

@@ -8,9 +8,9 @@ const ACTIVITIES = [
   {id:'a6',goal:'atencion',goalLabel:'Atención y rutinas',icon:'🟢',title:'Stop y Go',minutes:5,objective:'Practicar esperar, parar y seguir una señal (control inhibitorio).',materials:'Espacio para moverse (o manos sobre la mesa).',steps:['Explica: "Cuando digo GO, nos movemos. Cuando digo STOP, paramos".','Hazlo 5 veces con movimientos lentos.','Celebra cuando logre parar, aunque sea un poquito.','Prueba con una ronda más rápida solo si está disfrutando.'],tip:'Si se frustra, baja la velocidad. El juego debe sentirse seguro.'},
   {id:'a7',goal:'atencion',goalLabel:'Atención y rutinas',icon:'☝️',title:'Instrucción de 1 paso',minutes:3,objective:'Practicar seguir una instrucción clara y corta.',materials:'Objetos de casa.',steps:['Da una instrucción de un solo paso: "Dame el vaso".','Acompaña con señal/gesto si hace falta.','Espera 5 segundos.','Cuando lo haga, di exactamente qué logró: "Me diste el vaso".'],tip:'Una instrucción a la vez. Menos palabras = más claridad.'},
   {id:'a8',goal:'atencion',goalLabel:'Atención y rutinas',icon:'🪥',title:'Mis 3 pasos',minutes:5,objective:'Usar una rutina visual de 3 pasos para una actividad diaria.',materials:'Una rutina real (lavarse manos, guardar mochila, etc.).',steps:['Elige una rutina y di los 3 pasos: "1. Agua, 2. Jabón, 3. Secar".','Muestra cada paso mientras lo haces juntos.','Deja que intente el siguiente paso con poca ayuda.','Celebra completar la secuencia.'],tip:'La misma rutina, en el mismo orden, ayuda a que el cuerpo aprenda.'},
-  {id:'a9',goal:'regulacion',goalLabel:'Emociones y calma',icon:'🙂',title:'Nombra la emoción',minutes:5,objective:'Reconocer y nombrar emociones básicas.',materials:'Caras dibujadas, emojis o el tablero de emociones.',steps:['Muestra una cara/emoción: "Esta cara está triste".','Nombra la emoción y haz la cara juntos frente al espejo (opcional).','Pregunta suave: "¿Cuándo te sientes así?"','Valida: "Está bien sentirse triste. Yo te acompaño".'],tip:'Nombrar la emoción no la hace más grande; la hace más entendible.'},
-  {id:'a10',goal:'regulacion',goalLabel:'Emociones y calma',icon:'🌬️',title:'Pausa de calma',minutes:3,objective:'Practicar respiración lenta para volver a la calma.',materials:'Ninguno. Opcional: peluche sobre la panza.',steps:['Siéntense cómodos. Pon una mano en la panza.','Inhala lento contando 1-2-3 (el círculo crece).','Exhala lento contando 1-2-3 (el círculo baja).','Repite 3 veces. Al final: "Ya estamos más tranquilos".'],tip:'Practíquenlo cuando estén calmados, para que esté disponible en momentos difíciles.'},
-  {id:'a11',goal:'regulacion',goalLabel:'Emociones y calma',icon:'🌡️',title:'Termómetro de calma',minutes:3,objective:'Identificar qué tan intensa se siente una emoción.',materials:'Ninguno (o dibujar un termómetro de 1 a 5).',steps:['Pregunta: "¿Cómo te sientes del 1 al 5?" (1=tranquilo, 5=muy intenso).','Muestra con tus dedos o colores (verde-amarillo-rojo).','Si está alto, ofrece una pausa: agua, respirar, abrazo, rincón tranquilo.','Cuando baje, reconoce: "Bajó a 2. Lo lograste".'],tip:'No se corrige la emoción. Se acompaña. El número ayuda a ponerle nombre.'},
+  {id:'a9',goal:'regulacion',goalLabel:'Emociones y calma',icon:'🙂',title:'Nombra la emoción',minutes:5,objective:'Reconocer y nombrar emociones básicas con ayuda de los monstruitos.',materials:'Caras dibujadas, emojis o el tablero de emociones. Opcional: usar el semáforo “¿Cómo estoy?”.',steps:['Muestra una cara/emoción: "Esta cara está triste".','Nombra la emoción y haz la cara juntos frente al espejo (opcional).','Puedes usar los monstruitos: Kiki (mucha energía/enojo), En medio (confundido/cambiando), Bouba (calma/tranquilo).','Pregunta suave: "¿Cuál se parece a ti?" Valida: "Está bien sentirse así. Yo te acompaño".'],tip:'Nombrar la emoción no la hace más grande; la hace más entendible. Los monstruitos ayudan a señalar sin tener que explicar todo.'},
+  {id:'a10',goal:'regulacion',goalLabel:'Emociones y calma',icon:'🌬️',title:'Pausa de calma',minutes:3,objective:'Practicar respiración lenta para volver a la calma.',materials:'Ninguno. Opcional: peluche sobre la panza.',steps:['Siéntense cómodos. Pon una mano en la panza.','Inhala lento contando 1-2-3 (el círculo crece).','Exhala lento contando 1-2-3 (el círculo baja).','Repite 3 veces. Al final: "Ya estamos más tranquilos".'],tip:'Practíquenlo cuando estén calmados, para que esté disponible en momentos difíciles. Puedes usar el Jardín de calma de la app.'},
+  {id:'a11',goal:'regulacion',goalLabel:'Emociones y calma',icon:'🌡️',title:'Termómetro de calma',minutes:3,objective:'Identificar qué tan intensa se siente una emoción con ayuda de los monstruitos.',materials:'Ninguno (o dibujar un termómetro de 1 a 5).',steps:['Pregunta: "¿Cómo se siente tu cuerpo?" Puedes usar los monstruitos: Kiki = mucha energía (5), En medio = cambiante (3), Bouba = calma (1).','Muestra con tus dedos o colores (verde-amarillo-rojo).','Si está alto (Kiki), ofrece una pausa: agua, respirar en el jardín, apretar almohada, rincón tranquilo.','Cuando baje, reconoce: "Bajó a calma/Bouba. Lo notaste".'],tip:'No se corrige la emoción. Se acompaña. Los monstruitos y el número ayudan a ponerle nombre.'},
   {id:'a12',goal:'regulacion',goalLabel:'Emociones y calma',icon:'📘',title:'Historia social corta',minutes:5,objective:'Preparar una situación difícil con pasos claros y calmados.',materials:'Ninguno.',steps:['Elige una situación: "Cuando me enojo..."','Di 4 pasos: "1. Me enojo. 2. Puedo parar. 3. Respiro 3 veces. 4. Pido ayuda".','Repítela en un momento tranquilo (no en medio del enojo).','Practiquen juntos la opción de calma.'],tip:'Las historias sociales se practican en calma para estar disponibles en crisis.'}
 ];
 
@@ -70,7 +70,7 @@ function go(screen){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   const el = document.getElementById('screen-'+screen);
   if(el) el.classList.add('active');
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.nav===screen || (screen==='activity'&&b.dataset.nav==='activities') || (screen==='routine'&&b.dataset.nav==='home') || (screen==='settings'&&b.dataset.nav==='home') || (screen==='noche'&&b.dataset.nav==='home') || (screen==='recursos'&&b.dataset.nav==='home')));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.nav===screen || (screen==='activity'&&b.dataset.nav==='activities') || (screen==='routine'&&b.dataset.nav==='home') || (screen==='settings'&&b.dataset.nav==='home') || (screen==='noche'&&b.dataset.nav==='home') || (screen==='recursos'&&b.dataset.nav==='home') || (screen==='foco'&&b.dataset.nav==='home')));
   if(screen==='home') renderHome();
   if(screen==='activities') renderActivities();
   if(screen==='caa') renderCAA();
@@ -79,6 +79,7 @@ function go(screen){
   if(screen==='settings') renderSettings();
   if(screen==='help') renderCheckinSummary();
   if(screen==='noche') renderNoche();
+  if(screen==='foco') renderFocus();
   window.scrollTo({top:0,behavior:'smooth'});
   const main = document.getElementById('main'); if(main) main.focus({preventScroll:true});
 }
@@ -141,6 +142,8 @@ function openActivity(id){
   const steps = document.getElementById('actSteps'); steps.innerHTML='';
   a.steps.forEach(s=>{ const li=document.createElement('li'); li.textContent=s; steps.appendChild(li); });
   document.getElementById('actTip').textContent = a.tip;
+  const mg = document.getElementById('actMonsterGuide');
+  if(mg) mg.style.display = (a.goal==='regulacion') ? 'block' : 'none';
   document.getElementById('doneMsg').textContent = '';
   go('activity');
 }
@@ -245,6 +248,76 @@ function toggleTimer(){
   },1000);
 }
 function resetTimer(){ timer.running=false; clearInterval(timer.id); timer.left=timer.total; document.getElementById('timerToggle').textContent='Iniciar'; document.getElementById('timerMsg').textContent=''; updateTimerUI(); }
+
+/* UNA COSA A LA VEZ (FOCO) */
+const FOCUS_TASKS = [
+  'Guardar los juguetes',
+  'Poner la mochila',
+  'Dibujar un rato',
+  'Leer un cuento',
+  'Lavarse los dientes',
+  'Armar algo',
+  'Beber agua',
+  'Respirar suave'
+];
+let focusTimer = {total:180, left:180, running:false, id:null, task:'Una cosa a la vez'};
+
+function renderFocus(){
+  const wrap = document.getElementById('focusChoices'); if(!wrap) return;
+  wrap.innerHTML='';
+  FOCUS_TASKS.forEach(t=>{
+    const b=document.createElement('button');
+    b.className='chip'+(t===focusTimer.task?' active':'');
+    b.textContent=t;
+    b.onclick=()=>{ focusTimer.task=t; document.getElementById('focusCustom').value=''; document.querySelectorAll('.focus-choices .chip').forEach(c=>c.classList.toggle('active', c.textContent===t)); document.getElementById('focusTaskLabel').textContent=t; };
+    wrap.appendChild(b);
+  });
+  document.getElementById('focusTaskLabel').textContent = focusTimer.task || 'Una cosa a la vez';
+  updateFocusUI();
+}
+function useCustomFocus(){
+  const v = (document.getElementById('focusCustom').value||'').trim();
+  if(!v) return;
+  focusTimer.task = v;
+  document.querySelectorAll('.focus-choices .chip').forEach(c=>c.classList.remove('active'));
+  document.getElementById('focusTaskLabel').textContent = v;
+}
+function setFocusTimer(min){
+  focusTimer.total=min*60; focusTimer.left=focusTimer.total; focusTimer.running=false; clearInterval(focusTimer.id);
+  document.getElementById('focusToggle').textContent='Empezar';
+  document.querySelectorAll('#screen-foco .timer-controls .chip').forEach(c=>c.classList.toggle('active', c.textContent===min+' min'));
+  document.getElementById('focusMsg').textContent='';
+  updateFocusUI();
+}
+function updateFocusUI(){
+  const m=Math.floor(focusTimer.left/60); const s=focusTimer.left%60;
+  const d=document.getElementById('focusDisplay'); if(d) d.textContent = String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  const pct = focusTimer.total? ((focusTimer.total-focusTimer.left)/focusTimer.total)*100 : 0;
+  const f=document.getElementById('focusFill'); if(f) f.style.width = pct+'%';
+}
+function toggleFocusTimer(){
+  if(focusTimer.running){ focusTimer.running=false; clearInterval(focusTimer.id); document.getElementById('focusToggle').textContent='Continuar'; document.getElementById('focusMsg').textContent='Pausa. Está bien parar un momento.'; return; }
+  if(focusTimer.left<=0) focusTimer.left=focusTimer.total;
+  focusTimer.running=true; document.getElementById('focusToggle').textContent='Pausa';
+  document.getElementById('focusMsg').textContent='Solo esta cosa por ahora: ' + (focusTimer.task||'una cosa a la vez') + '.';
+  focusTimer.id=setInterval(()=>{
+    focusTimer.left--; updateFocusUI();
+    if(focusTimer.left<=0){
+      clearInterval(focusTimer.id); focusTimer.running=false;
+      document.getElementById('focusToggle').textContent='Empezar';
+      const msg = 'Tiempo terminado. Lo hiciste. Una cosa a la vez fue suficiente.';
+      document.getElementById('focusMsg').textContent = msg;
+      speak('Tiempo terminado. Lo hiciste. Muy bien.');
+      recordCheckin('foco', 'calma', 'Una cosa a la vez completada');
+    }
+  },1000);
+}
+function resetFocusTimer(){
+  focusTimer.running=false; clearInterval(focusTimer.id); focusTimer.left=focusTimer.total;
+  document.getElementById('focusToggle').textContent='Iniciar';
+  document.getElementById('focusMsg').textContent='';
+  updateFocusUI();
+}
 
 /* RUTINA DE NOCHE */
 const NIGHT_STORIES = [
@@ -718,9 +791,9 @@ function pickEstado(kind){
       text:'Veo que estás en medio. Gracias por avisar. Podemos elegir un paso pequeño y claro.',
       after:'Un paso a la vez es suficiente.',
       options:[
+        {icon:'◎', label:'Una cosa a la vez', desc:'Un paso corto, sin presión', action:"go('foco')"},
         {icon:'◷', label:'Primero / Después', desc:'Un paso claro', action:"go('routine')"},
         {icon:'◌', label:'Pausa corta en el jardín', desc:'1 minuto para volver', action:"go('calm')"},
-        {icon:'💧', label:'Tomar agua', desc:'Un sorbo lento', action:"sayEstado('Tomar agua. Un sorbo lento.')"},
         {icon:'▣', label:'Usar tablero para comunicar', desc:'Decir lo que necesito', action:"go('caa')"},
       ]
     },
