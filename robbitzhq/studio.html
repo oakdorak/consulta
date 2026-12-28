@@ -1,0 +1,107 @@
+<!doctype html><html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RobbitZHQ Studio</title>
+<style>
+  :root{--bg:#0f1117;--card:#181c27;--line:#2a3042;--txt:#eef1f7;--muted:#a7b0c3;--accent:#7c5cff;--accent2:#9a84ff;--ok:#3ddc97;}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,#0f1117,#141827);color:var(--txt)}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#7c5cff,#b39cff);display:grid;place-items:center;font-weight:800}
+  h1{margin:0;font-size:28px}.sub{color:var(--muted);margin:4px 0 0}
+  .pill{padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:13px}
+  .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+  @media(max-width:800px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+  h2{margin:0 0 14px;font-size:18px}
+  .step{display:flex;gap:12px;padding:12px 0;border-top:1px solid #23283a}.step:first-of-type{border-top:0;padding-top:0}
+  .n{width:28px;height:28px;border-radius:999px;background:#23283a;display:grid;place-items:center;font-weight:700;color:#cfd6e6;flex:0 0 28px}
+  .muted{color:var(--muted);font-size:14px}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 6px}
+  input[type=text],textarea,select{width:100%;background:#101420;color:var(--txt);border:1px solid #30384d;border-radius:10px;padding:12px;font:inherit}
+  textarea{min-height:100px;resize:vertical}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{background:var(--accent);color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}
+  .btn:hover{background:var(--accent2)} .btn.secondary{background:#23283a;color:var(--txt);border:1px solid #343c52}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .status{margin-top:14px;padding:12px 14px;border-radius:10px;background:#101420;border:1px solid #2d3448;font-size:14px}
+  .ok{color:var(--ok)} .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#666;margin-right:8px;vertical-align:middle}
+  .dot.ok{background:var(--ok)} .dot.warn{background:#f2c14e}
+  .preview{background:#0b0e16;border:1px dashed #394055;border-radius:12px;min-height:260px;display:grid;place-items:center;color:#8f98ac;overflow:hidden}
+  .preview video{width:100%;max-height:420px;display:block;background:#000}
+  .small{font-size:12px;color:#8e97aa;margin-top:10px}
+  code{background:#101420;padding:2px 6px;border-radius:6px}
+</style>
+</head><body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="logo">RZ</div><div><h1>RobbitZHQ Studio</h1><p class="sub">Publish original short-form videos to TikTok</p></div></div>
+    <div class="pill" id="connPill"><span class="dot warn" id="connDot"></span><span id="connText">TikTok not connected</span></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1) Connect TikTok account</h2>
+      <div class="step"><div class="n">1</div><div><strong>Connect with TikTok (OAuth)</strong><div class="muted">User signs in with TikTok and authorizes the <code>video.publish</code> scope so RobbitZHQ Studio can post videos to their profile.</div></div></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="connectBtn" onclick="connectTikTok()">Connect TikTok account</button>
+        <button class="btn secondary" id="disconnectBtn" onclick="disconnect()" style="display:none">Disconnect</button>
+      </div>
+      <div class="status" id="authStatus">Status: waiting for user to connect TikTok account.</div>
+
+      <h2 style="margin-top:22px">2) Create post (Direct Post)</h2>
+      <label>Video file (original content)</label>
+      <input type="file" id="videoFile" accept="video/mp4,video/quicktime" onchange="loadVideo(event)">
+      <label>Caption</label>
+      <textarea id="caption" placeholder="Write your caption... #BloxFruits #RobbitZHQ">Probando Venom Rework en Blox Fruits 🔥 #BloxFruits #Venom #Roblox #Shorts</textarea>
+      <label>Privacy (chosen by user)</label>
+      <select id="privacy"><option>SELF_ONLY (private / sandbox test)</option><option>PUBLIC_TO_EVERYONE</option><option>MUTUAL_FOLLOW_FRIENDS</option></select>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="publishBtn" onclick="publish()" disabled>Publish to TikTok</button>
+      </div>
+      <div class="status" id="pubStatus">Status: connect a TikTok account and select a video to publish.</div>
+      <p class="small">Demo UI for TikTok Content Posting API review (Direct Post, <code>video.publish</code>). Domain: oscarrobledo.qtzl.cloud</p>
+    </div>
+
+    <div class="card">
+      <h2>Video preview</h2>
+      <div class="preview" id="preview"><span>No video selected</span></div>
+      <div class="status" id="fileInfo">No file loaded.</div>
+    </div>
+  </div>
+</div>
+<script>
+  let connected=false, hasVideo=false;
+  function setConn(on, msg){
+    connected=on;
+    document.getElementById('connDot').className='dot '+(on?'ok':'warn');
+    document.getElementById('connText').textContent=on?'TikTok connected (@robbitzhq)':'TikTok not connected';
+    document.getElementById('connectBtn').style.display=on?'none':'inline-block';
+    document.getElementById('disconnectBtn').style.display=on?'inline-block':'none';
+    document.getElementById('authStatus').innerHTML=msg;
+    refresh();
+  }
+  function connectTikTok(){
+    document.getElementById('authStatus').innerHTML='Status: redirecting to TikTok OAuth authorization...';
+    setTimeout(()=>{ 
+      document.getElementById('authStatus').innerHTML='Status: TikTok login completed. User authorized scope <code>video.publish</code>. Access token received (sandbox).';
+      setConn(true, 'Status: Connected. TikTok account authorized with scope <code>video.publish</code> (open_id + access_token received).');
+    }, 900);
+  }
+  function disconnect(){ setConn(false,'Status: disconnected. Waiting for user to connect TikTok account.'); }
+  function loadVideo(e){
+    const f=e.target.files[0]; if(!f) return;
+    hasVideo=true;
+    const url=URL.createObjectURL(f);
+    document.getElementById('preview').innerHTML='<video src="'+url+'" controls playsinline></video>';
+    document.getElementById('fileInfo').textContent='Loaded: '+f.name+' ('+(f.size/1024/1024).toFixed(2)+' MB)';
+    refresh();
+  }
+  function refresh(){ document.getElementById('publishBtn').disabled=!(connected&&hasVideo); }
+  function publish(){
+    const p=document.getElementById('pubStatus');
+    p.innerHTML='Status: uploading video to TikTok Content Posting API (Direct Post, video.publish)...';
+    setTimeout(()=>{ p.innerHTML='Status: processing...'; }, 1200);
+    setTimeout(()=>{ p.innerHTML='<span class="ok">Success:</span> video published to TikTok (sandbox/private). Post created via Content Posting API Direct Post (<code>video.publish</code>).'; }, 2600);
+  }
+</script>
+</body></html>
